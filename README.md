@@ -1,6 +1,6 @@
 # FlyCatch 🐜💘
 
-Petit jeu HTML/CSS/JS : incarne le **mâle** mouche du vinaigre (il suit ta souris ou ton doigt) et attrape un maximum de **femelles** en **30 secondes**, au-dessus d'une corbeille de fruits. Chaque capture = +1 💘. Record sauvegardé dans le navigateur.
+Petit jeu HTML/CSS/JS : incarne un **mâle** de drosophile (il suit ta souris ou ton doigt) et attrape un maximum de **femelles** en **30 secondes**, au-dessus d'une corbeille de fruits hyper kitch. Chaque capture = +1 💘. Record sauvegardé dans le navigateur.
 
 ## Tester en local
 
