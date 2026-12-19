@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250">
+  <defs>
+    <radialGradient id="gPomme" cx="35%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="55%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e1515"/>
+    </radialGradient>
+    <radialGradient id="gOrange" cx="35%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#ffe0b2"/>
+      <stop offset="50%" stop-color="#fb8c00"/>
+      <stop offset="100%" stop-color="#a84300"/>
+    </radialGradient>
+    <radialGradient id="gRaisin" cx="35%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#e1bee7"/>
+      <stop offset="55%" stop-color="#8e24aa"/>
+      <stop offset="100%" stop-color="#38006b"/>
+    </radialGradient>
+    <linearGradient id="gBanane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff9c4"/>
+      <stop offset="55%" stop-color="#fdd835"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="gPoire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f4c3"/>
+      <stop offset="100%" stop-color="#689f38"/>
+    </linearGradient>
+    <linearGradient id="gOsier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0b177"/>
+      <stop offset="100%" stop-color="#8d5a2b"/>
+    </linearGradient>
+    <pattern id="pTresse" width="26" height="22" patternUnits="userSpaceOnUse">
+      <rect width="26" height="22" fill="#c68a3f"/>
+      <path d="M0 11 Q6.5 2 13 11 T26 11" fill="none" stroke="#a5672a" stroke-width="5"/>
+      <path d="M13 0 Q4 5.5 13 11 T13 22" fill="none" stroke="#e0b177" stroke-width="4"/>
+    </pattern>
+  </defs>
+
+  <!-- Banane (derrière) -->
+  <path d="M392 78 Q448 34 512 62 Q532 72 526 90 Q516 100 504 88 Q458 66 414 100 Q396 112 386 98 Q380 86 392 78 Z"
+        fill="url(#gBanane)" stroke="#9c7a1a" stroke-width="2"/>
+  <path d="M512 62 Q524 60 528 70 L522 82 Q514 74 506 74 Z" fill="#6d4c41"/>
+
+  <!-- Pomme -->
+  <circle cx="140" cy="98" r="46" fill="url(#gPomme)"/>
+  <path d="M140 56 Q142 40 150 32" stroke="#5d4037" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M150 40 Q176 22 190 40 Q172 56 150 40 Z" fill="#66bb6a" stroke="#388e3c" stroke-width="2"/>
+  <ellipse cx="122" cy="78" rx="12" ry="7" fill="#ffffff" opacity="0.35" transform="rotate(-30 122 78)"/>
+
+  <!-- Orange -->
+  <circle cx="248" cy="92" r="40" fill="url(#gOrange)"/>
+  <circle cx="248" cy="54" r="5" fill="#558b2f"/>
+  <ellipse cx="232" cy="74" rx="10" ry="6" fill="#ffffff" opacity="0.35" transform="rotate(-30 232 74)"/>
+
+  <!-- Poire -->
+  <path d="M352 52 Q362 52 364 66 Q366 80 384 92 Q402 106 398 130 Q394 156 356 156 Q318 156 314 130 Q310 106 330 92 Q346 82 348 66 Q350 52 352 52 Z"
+        fill="url(#gPoire)" stroke="#33691e" stroke-width="2"/>
+  <path d="M352 52 Q350 38 358 30" stroke="#5d4037" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="338" cy="118" rx="9" ry="16" fill="#ffffff" opacity="0.3" transform="rotate(-20 338 118)"/>
+
+  <!-- Grappe de raisins -->
+  <path d="M478 66 Q478 48 490 40" stroke="#5d4037" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M486 44 Q510 30 522 46 Q506 58 486 44 Z" fill="#66bb6a" stroke="#388e3c" stroke-width="2"/>
+  <g fill="url(#gRaisin)" stroke="#4a148c" stroke-width="1.5">
+    <circle cx="452" cy="74" r="15"/><circle cx="482" cy="70" r="15"/><circle cx="512" cy="76" r="15"/>
+    <circle cx="440" cy="98" r="15"/><circle cx="470" cy="96" r="15"/><circle cx="500" cy="98" r="15"/><circle cx="528" cy="100" r="14"/>
+    <circle cx="454" cy="120" r="15"/><circle cx="484" cy="120" r="15"/><circle cx="514" cy="122" r="14"/>
+    <circle cx="470" cy="142" r="14"/><circle cx="500" cy="144" r="13"/>
+    <circle cx="486" cy="162" r="12"/>
+  </g>
+
+  <!-- Corps du panier (devant, cache les bases des fruits) -->
+  <path d="M70 150 L530 150 L488 232 Q482 244 466 244 L134 244 Q118 244 112 232 Z"
+        fill="url(#pTresse)" stroke="#7c4a1c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70 150 L530 150 L524 172 L76 172 Z" fill="#000000" opacity="0.12"/>
+
+  <!-- Bord du panier -->
+  <path d="M58 146 Q58 126 92 126 L508 126 Q542 126 542 146 Q542 168 508 168 L92 168 Q58 168 58 146 Z"
+        fill="url(#gOsier)" stroke="#7c4a1c" stroke-width="4"/>
+  <path d="M84 140 L516 140" stroke="#a5672a" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M84 154 L516 154" stroke="#e0b177" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+</svg>
