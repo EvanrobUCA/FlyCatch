@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Attrape la mouche ! 🍎🐜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <div id="hud">
+    <div id="score">💘 0</div>
+    <div id="timer">30.0 s</div>
+  </div>
+
+  <div id="area">
+    <div id="male-wrap">
+      <img id="male" src="male.png" alt="mâle (toi)" draggable="false">
+      <span id="male-tag">toi</span>
+    </div>
+
+    <div id="basket" aria-hidden="true">
+      <div id="fruits">
+        <span>🍎</span><span>🍊</span><span>🍌</span><span>🍇</span><span>🍓</span><span>🍐</span>
+      </div>
+      <div id="panier"></div>
+    </div>
+  </div>
+
+  <div id="overlay" class="visible">
+    <div class="card">
+      <h1>Attrape la mouche !</h1>
+      <p class="intro">
+        Tu incarnes le <strong>mâle</strong> 🐜 (il suit ta souris / ton doigt).<br>
+        Cliques un maximum de <strong>femelles</strong> 💘 au-dessus de la corbeille de fruits<br>
+        avant la fin des <strong>30 secondes</strong> !
+      </p>
+      <button id="playBtn">Jouer</button>
+      <p id="best"></p>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

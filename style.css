@@ -1,0 +1,183 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif;
+  background: #2b1d12;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 1000px;
+  max-height: 700px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(#ffe9c4 0%, #ffd9a0 55%, #f5c87e 100%);
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0,0,0,.5);
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #5a3413;
+  z-index: 5;
+  pointer-events: none;
+}
+#timer { font-variant-numeric: tabular-nums; }
+#timer.low { color: #c0392b; animation: pulse .5s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+/* ---------- Zone de jeu ---------- */
+#area {
+  position: absolute;
+  inset: 0;
+}
+
+#male-wrap {
+  position: absolute;
+  width: 76px;
+  left: 40px;
+  top: 45%;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+#male {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 6px #ffd700) drop-shadow(0 0 14px #ffb700);
+  animation: male-glow .8s infinite alternate;
+}
+@keyframes male-glow {
+  from { filter: drop-shadow(0 0 4px #ffd700) drop-shadow(0 0 8px #ffb700); }
+  to   { filter: drop-shadow(0 0 9px #ffd700) drop-shadow(0 0 20px #ffb700); }
+}
+#male-tag {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd700;
+  color: #5a3413;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 1px 10px;
+  border-radius: 10px;
+  border: 2px solid #7c4a1c;
+}
+
+.femelle {
+  position: absolute;
+  width: 64px;
+  z-index: 3;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.2));
+  will-change: transform;
+}
+.femelle.caught {
+  pointer-events: none;
+  animation: catch .35s forwards;
+}
+@keyframes catch {
+  0%   { opacity: 1; }
+  40%  { transform: scale(1.5) rotate(15deg); opacity: 1; }
+  100% { transform: scale(.2) rotate(45deg); opacity: 0; }
+}
+.heart-pop {
+  position: absolute;
+  z-index: 6;
+  font-size: 26px;
+  pointer-events: none;
+  animation: pop .6s forwards;
+}
+@keyframes pop {
+  0%   { transform: translate(-50%,-50%) scale(.4); opacity: 1; }
+  100% { transform: translate(-50%,-160%) scale(1.4); opacity: 0; }
+}
+
+/* ---------- Corbeille de fruits ---------- */
+#basket {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(70%, 560px);
+  z-index: 2;
+  pointer-events: none;
+}
+#fruits {
+  display: flex;
+  justify-content: center;
+  gap: 2%;
+  font-size: clamp(38px, 7vw, 64px);
+  line-height: 1;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.25));
+}
+#fruits span:nth-child(2n) { transform: translateY(-10px) rotate(8deg); }
+#fruits span:nth-child(3n) { transform: translateY(4px) rotate(-10deg); }
+#panier {
+  height: 90px;
+  margin-top: -14px;
+  background:
+    repeating-linear-gradient(45deg, #b97a35 0 12px, #a5662a 12px 24px);
+  border: 5px solid #7c4a1c;
+  border-top: none;
+  border-radius: 6px 6px 46px 46px;
+  box-shadow: inset 0 8px 14px rgba(0,0,0,.25);
+}
+
+/* ---------- Overlay ---------- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(43, 29, 18, .55);
+  backdrop-filter: blur(3px);
+}
+#overlay.visible { display: flex; }
+.card {
+  background: #fff8ec;
+  border: 4px solid #7c4a1c;
+  border-radius: 18px;
+  padding: 30px 36px;
+  text-align: center;
+  max-width: 460px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.4);
+}
+.card h1 { color: #7c4a1c; margin-bottom: 14px; font-size: 32px; }
+.card .intro { color: #5a3413; line-height: 1.6; margin-bottom: 20px; }
+.card button {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  background: #e07b39;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 42px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a5541f;
+  transition: transform .08s;
+}
+.card button:hover { transform: translateY(-2px); }
+.card button:active { transform: translateY(2px); box-shadow: 0 2px 0 #a5541f; }
+#best { margin-top: 16px; color: #a5662a; font-weight: bold; }
+#finalScore { font-size: 54px; color: #e07b39; font-weight: bold; margin: 10px 0; }
