@@ -9,8 +9,6 @@ const playBtn = document.getElementById('playBtn');
 const bestEl = document.getElementById('best');
 
 const GAME_DURATION = 30;      // secondes
-const MALE_SIZE = 76;
-const FEMALE_SIZE = 64;
 const MAX_FEMALES = 6;
 const SPAWN_MIN = 350;         // ms
 const SPAWN_MAX = 700;
@@ -23,9 +21,8 @@ let spawnTimer = null;
 let rafId = null;
 let lastFrame = 0;
 
-// Position du mâle (suit la souris avec un léger retard)
-const mouse = { x: 0.15, y: 0.45 };   // proportions de la zone
-const malePos = { x: 0.15, y: 0.45 };
+// Position de la souris (proportions de la zone)
+const mouse = { x: 0.15, y: 0.45 };
 
 const best = Number(localStorage.getItem('mouches-best') || 0);
 bestEl.textContent = best > 0 ? `Record : ${best} 💘` : '';
@@ -51,8 +48,8 @@ function startGame() {
   lastFrame = performance.now();
   endTime = lastFrame + GAME_DURATION * 1000;
 
-  mouse.x = malePos.x = 0.15;
-  mouse.y = malePos.y = 0.45;
+  mouse.x = 0.15;
+  mouse.y = 0.45;
 
   scheduleSpawn();
   rafId = requestAnimationFrame(loop);
@@ -111,14 +108,18 @@ function spawnFemale() {
 
   const f = {
     el,
-    x: rand(0, s.w - FEMALE_SIZE),
-    y: rand(60, Math.max(70, floor - FEMALE_SIZE)),
+    x: 0,
+    y: 0,
     vx: (Math.random() < 0.5 ? -1 : 1) * rand(1.2, 2.6),
     vy: (Math.random() < 0.5 ? -1 : 1) * rand(0.8, 2.0),
     t: 0,
   };
   females.push(f);
   area.appendChild(el);
+  f.w = el.offsetWidth;
+  f.h = el.offsetHeight;
+  f.x = rand(0, Math.max(0, s.w - f.w));
+  f.y = rand(60, Math.max(70, floor - f.h));
 
   el.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -168,11 +169,12 @@ function loop(now) {
   const s = areaSize();
   const floor = flightCeiling();
 
-  // Le mâle suit la souris
-  malePos.x += (mouse.x - malePos.x) * 0.18 * dt;
-  malePos.y += (mouse.y - malePos.y) * 0.18 * dt;
-  male.style.transform =
-    `translate(${malePos.x * (s.w - MALE_SIZE)}px, ${malePos.y * (s.h - MALE_SIZE)}px)`;
+  // Le mâle est centré exactement au point de la souris
+  const mw = male.offsetWidth;
+  const mh = male.offsetHeight;
+  const mx = Math.max(0, Math.min(s.w - mw, mouse.x * s.w - mw / 2));
+  const my = Math.max(0, Math.min(s.h - mh, mouse.y * s.h - mh / 2));
+  male.style.transform = `translate(${mx}px, ${my}px)`;
 
   // Les femelles volent en zigzag au-dessus de la corbeille
   for (const f of females) {
@@ -188,9 +190,9 @@ function loop(now) {
     f.y += f.vy * dt;
 
     if (f.x < 0) { f.x = 0; f.vx = Math.abs(f.vx); }
-    if (f.x > s.w - FEMALE_SIZE) { f.x = s.w - FEMALE_SIZE; f.vx = -Math.abs(f.vx); }
+    if (f.x > s.w - f.w) { f.x = s.w - f.w; f.vx = -Math.abs(f.vx); }
     if (f.y < 56) { f.y = 56; f.vy = Math.abs(f.vy); }
-    if (f.y > floor - FEMALE_SIZE) { f.y = floor - FEMALE_SIZE; f.vy = -Math.abs(f.vy); }
+    if (f.y > floor - f.h) { f.y = floor - f.h; f.vy = -Math.abs(f.vy); }
 
     f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.vx * 6}deg)`;
   }
